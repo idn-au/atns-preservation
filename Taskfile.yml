@@ -123,6 +123,12 @@ tasks:
     deps: [sandbox]
     cmd: uv run --frozen python scripts/audit_schema_urls.py
 
+  repair-demo-links:
+    desc: Apply the approved agreement URL repairs to a public demo copy
+    requires:
+      vars: [INPUT]
+    cmd: uv run --frozen python scripts/apply_agreement_url_repairs.py "{{.INPUT}}"
+
   generate-agent-enrichment-candidates:
     desc: Generate a review batch of new organisation candidates and Agreement attributions
     deps: [sandbox]

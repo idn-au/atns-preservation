@@ -28,9 +28,7 @@ The archival XML should remain unchanged. Cleaning should occur reproducibly in 
 
 Some agreement artefact URLs are legacy links that have moved, expired or become difficult to access. Some `dcterms:references` resources have useful metadata but no usable `schema:url`. For example, the Ballardong agreement references “Flow chart for commencement of settlement”; the reference has a name and author but no URL.
 
-Historical URLs should not be silently deleted. Where a verified replacement, persistent identifier or archived copy can be found, it should be added in the transformation or enrichment layer. Unresolved links should carry a visible status such as “unavailable”, “access restricted” or “historical link”, and the interface should not present them as a working primary action.
-
-An otherwise useful record can go live with an unavailable secondary link if the problem is clearly disclosed and the link is not its only evidentiary basis. A known-broken link should not be presented as the primary “View agreement” action.
+For the basic demo, verified public copies become the agreement's current URL. Superseded addresses stay in separate editorial provenance, not on the public Prez page. See [reviewed agreement URL repairs](conversion.md#reviewed-agreement-url-repairs) for the register, verification criteria and export command. Leave uncertain matches and recovered attachments for review.
 
 ## ODRL enrichment
 

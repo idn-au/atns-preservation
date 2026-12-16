@@ -142,6 +142,22 @@ Blank source lookup entries are not turned into invented vocabulary concepts. Th
 
 The sandbox currently publishes `Entities`, `Refs`, `Entity_Entity`, `Entity_Refs`, `Entity_SubCategory` and `Entity_SubjectMatter`. It reads `Additional` only to apply the confidential-record safeguard; no `Additional` content is published. This is not an assertion that every table in the original ATNS database is publication-ready.
 
+### Reviewed agreement URL repairs
+
+The [link audit](../reports/broken-link-report.md) identifies evidence to review; redirects and candidate URLs are not approved repairs. Only add a row to [the repair register](../specs/agreement-url-repairs.csv) when an exact, already-public copy has been verified. Check the title, parties, date or edition as appropriate. A register extract, summary, or differently versioned copy is not a replacement for the agreement document. Approval of a link does not clear the underlying ATNS record for publication.
+
+Record the agreement IRI, exact original URL, verified replacement, repair kind and verification date. Use `replacement` for a different copy/location and `https-normalisation` only for a scheme-only HTTP-to-HTTPS change. The first six repairs from catalogue PR #2 are already registered.
+
+Apply the register offline to an **already filtered public demo entity export**:
+
+```bash
+task repair-demo-links INPUT=/path/to/public-demo/atns-entities.ttl
+```
+
+This writes `build/demo/atns-entities.ttl` with one current `schema:url` per repaired agreement, plus `build/demo/provenance/atns-agreement-url-provenance.ttl`. The second file records `<current-document> dcterms:replaces <former-document>` or, for HTTPS normalisation, a description of the original URL statement without reasserting it as a live link. Review the outputs and keep that file outside catalogue sync paths (under `docs/` in the catalogue repo); do not add it to a manifest or to Prez. No profile change is needed to hide the dead URL.
+
+The script accepts a record with its original URL or the already-applied replacement. It stops before writing if a target is missing or not an Agreement, the URL has drifted, multiple links are present, or the register repeats a record. Resolve such cases explicitly, particularly if a later export withholds a record. This is a post-export step: it does not change the source XML, the sandbox or sample build, or ODRL. Run it again whenever the demo export is regenerated, before copying the reviewed output to the catalogue branch.
+
 ## Manual source updates
 
 An updated export with the same columns and additional or changed rows is handled deliberately:
