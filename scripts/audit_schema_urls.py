@@ -226,12 +226,25 @@ def markdown_table(headers: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
+def candidate_link_type(url: str) -> str:
+    if normalised_host(url) == "nntt.gov.au":
+        return {
+            "/search-the-registers/indigenous-land-use-agreements": "NNTT ILUA register",
+            "/search-the-registers/native-title-register": "NNTT native title register",
+        }.get(urlparse(url).path.rstrip("/"), "NNTT link (type unverified)")
+    return "Unverified destination"
+
+
 def write_summary(groups: list[tuple[str, list[dict[str, str]], str]]) -> None:
     checked = datetime.now(UTC).isoformat(timespec="seconds")
     sections = [
         "# ATNS `schema:url` link audit",
         "",
         f"Checked: `{checked}`",
+        "",
+        "The audit covers external `schema:url` links on both ATNS entity records and ATNS reference records. It is not a list of agreement documents. An agreement record can link to the document itself, a register entry or extract, or a related page. The **Link type** in the candidate table describes the proposed destination, not the type of agreement or source reference.",
+        "",
+        "For reference records, ATNS separately records `atns:referenceType` using the [ATNS reference-type vocabulary](../vocabs/atns-ref.ttl), with labels such as Agreement, Book and General Reference. That classification describes the reference record; it does not verify what the URL currently opens. A NNTT register entry or extract is not a copy of the signed agreement.",
         "",
         "`last_url_reached` records where redirect handling ended; it is diagnostic evidence, not a recommended replacement. `possible_updated_url` is populated only when a same-domain changed path returned usable content. `candidate_url` records a predictable mapping that has not been validated inside the destination browser application; these rows have `candidate_status` `candidate_unverified`. `assessment` describes the original URL check and is independent of candidate status. Access restrictions, timeouts and server errors are not automatically called broken. HTTP 204, explicit zero-length responses, 404/410, invalid URLs and detected soft-404 pages are confirmed broken.",
     ]
@@ -277,8 +290,8 @@ def write_summary(groups: list[tuple[str, list[dict[str, str]], str]]) -> None:
             "", "### Unverified candidate URLs", "",
             f"{len(candidates):,} deterministic candidate mappings were generated. They require browser-level validation before the source RDF is changed.", "",
             markdown_table(
-                ["Resource", "Name", "Original URL", "Candidate URL", "Status"],
-                [[row["resource_iri"], row["resource_name"], row["original_url"], row["candidate_url"], row["candidate_status"]] for row in candidates],
+                ["Resource", "Name", "Original URL", "Candidate URL", "Link type", "Status"],
+                [[row["resource_iri"], row["resource_name"], row["original_url"], row["candidate_url"], candidate_link_type(row["candidate_url"]), row["candidate_status"]] for row in candidates],
             ) if candidates else "No deterministic candidate mappings were generated.",
         ])
     (REPORT_DIR / "broken-link-report.md").write_text("\n".join(sections) + "\n", encoding="utf-8")
