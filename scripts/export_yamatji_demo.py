@@ -6,8 +6,8 @@ import argparse
 from collections import deque
 from pathlib import Path
 
-from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, RDF, XSD
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +33,6 @@ FOLLOW_PREDICATES = {
     ODRL.assignee,
     ODRL.target,
     PROV.wasDerivedFrom,
-    SCHEMA.citation,
     SCHEMA.hasPart,
     SCHEMA.spatialCoverage,
 }
@@ -51,17 +50,30 @@ def export(output_path: Path) -> None:
         if subject in visited:
             continue
         visited.add(subject)
-        for triple in source.triples((subject, None, None)):
-            output.add(triple)
-            _, predicate, obj = triple
+        for _, predicate, obj in source.triples((subject, None, None)):
+            # Publish the legacy page address without treating it as a linked node.
+            if (
+                subject == AGREEMENT
+                and predicate == SCHEMA.mainEntityOfPage
+                and isinstance(obj, URIRef)
+            ):
+                obj = Literal(str(obj), datatype=XSD.anyURI)
+            output.add((subject, predicate, obj))
             if predicate in FOLLOW_PREDICATES and isinstance(obj, URIRef):
                 queue.append(obj)
 
     if (AGREEMENT, RDF.type, ODRL.Agreement) not in output:
         raise SystemExit("The generated source does not contain the enriched ODRL Agreement")
-    obligation_count = len(set(output.objects(AGREEMENT, ODRL.obligation)))
-    if obligation_count != 4:
-        raise SystemExit(f"Expected four reviewed obligations; found {obligation_count}")
+    obligations = set(output.objects(AGREEMENT, ODRL.obligation))
+    if len(obligations) != 4:
+        raise SystemExit(f"Expected four reviewed obligations; found {len(obligations)}")
+    for subject in {AGREEMENT, *obligations}:
+        for citation in output.objects(subject, SCHEMA.citation):
+            if not isinstance(citation, Literal) or citation.datatype != XSD.anyURI:
+                raise SystemExit(
+                    f"Expected an xsd:anyURI citation on {subject}; "
+                    "regenerate the sandbox RDF before exporting"
+                )
 
     for prefix, namespace in source.namespaces():
         output.bind(prefix, namespace)

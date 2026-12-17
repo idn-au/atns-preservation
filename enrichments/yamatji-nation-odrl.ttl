@@ -22,10 +22,10 @@ idn-resource:e450e34e-9806-5ed5-ba85-37a01c121064
     prov:wasDerivedFrom
         <https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf> ;
     schema:citation
-        <https://www.wa.gov.au/government/document-collections/yamatji-nation-indigenous-land-use-agreement-documents> ,
-        <https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf> ;
+        "https://www.wa.gov.au/government/document-collections/yamatji-nation-indigenous-land-use-agreement-documents"^^xsd:anyURI ,
+        "https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf"^^xsd:anyURI ;
     schema:alternateName "Yamatji Nation ILUA"@en ;
-    schema:dateModified "2026-11-03"^^xsd:date ;
+    schema:dateModified "2026-11-29"^^xsd:date ;
     skos:editorialNote
         "Draft IDN ODRL interpretation for review. The ODRL statements are not assertions supplied by the ATNS source owners and do not replace the executed agreement."@en ;
 .
@@ -39,7 +39,7 @@ idn-resource:695b0929-add2-5157-805f-983955bd8139
     odrl:assigner idn-resource:04ec94c0-2a3f-5d8f-b223-982b45554cbe ;
     odrl:target idn-resource:6c3a553d-067b-5ae2-a882-e3a8fcd65622 ;
     schema:citation
-        <https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf> ;
+        "https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf"^^xsd:anyURI ;
     schema:description
         "The State is to provide the cash payments and wider benefits package for the benefit of the Yamatji Nation, subject to the agreement's conditions and payment schedule."@en ;
     schema:name "Provide the Yamatji Nation compensation and benefits package"@en ;
@@ -55,7 +55,7 @@ idn-resource:b8259d84-cc39-5969-900b-44e97f5e6065
     odrl:assigner <https://ror.org/00wqdbc63> ;
     odrl:target idn-resource:263d93ce-27f3-55b5-96c5-8e0a435f9b13 ;
     schema:citation
-        <https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf> ;
+        "https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf"^^xsd:anyURI ;
     schema:description
         "The Native Title Parties surrender the native title rights and interests in the Surrender Area from the Conclusive Registration Date, with the intended effect of extinguishment."@en ;
     schema:name "Surrender native title rights in the Surrender Area"@en ;
@@ -71,7 +71,7 @@ idn-resource:13203572-7f9a-5e7a-a91b-d94e96cfbe45
     odrl:assigner idn-org:02f08bf6-163d-5ba6-98d3-6164df364316 ;
     odrl:target idn-resource:6fbcd0f7-6d3a-528f-90c8-dc3a68d5b2a1 ;
     schema:citation
-        <https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf> ;
+        "https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf"^^xsd:anyURI ;
     schema:description
         "Following purchase of the Corporate Headquarters property, the State is to transfer the property in fee simple to the Regional Entity."@en ;
     schema:name "Transfer the Corporate Headquarters property"@en ;
@@ -88,7 +88,7 @@ idn-resource:27dbbfb8-5dd2-5c10-ae87-5e54a52e357f
     odrl:assigner idn-resource:c87bda35-f7d3-5d09-ac77-0cb3c007563c ;
     odrl:target idn-resource:925fb479-54c7-5c70-8718-2bd64b45f86d ;
     schema:citation
-        <https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf> ;
+        "https://www.wa.gov.au/system/files/2021-06/Yamatji%20Nation%20ILUA%20%20Execuited%20Agreement_Redacted.pdf"^^xsd:anyURI ;
     schema:description
         "The State and Regional Entity are to prepare and execute a project agreement for a joint program to identify, restore and protect water cultural sites."@en ;
     schema:name "Restore and protect water cultural sites"@en ;

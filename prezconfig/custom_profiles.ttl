@@ -20,15 +20,10 @@ prez:CustomIndexProfile
     a prof:Profile, prez:IndexProfile ;
     dcterms:identifier "atns"^^xsd:token ;
     dcterms:title "ATNS Index Profile"@en ;
-    dcterms:description "Selects the local ATNS entity and ODRL Agreement presentation profiles."@en ;
+    dcterms:description "Selects the ATNS Entity presentation profile as the local default for atns:Entity resources while retaining the generic ODRL Agreement profile as an available alternate presentation."@en ;
     altr-ext:constrainsClass prez:CatPrez ;
     altr-ext:hasDefaultResourceFormat "text/anot+turtle" ;
     altr-ext:hasNodeShape
-        [
-            a sh:NodeShape ;
-            sh:targetClass odrl:Agreement ;
-            altr-ext:hasDefaultProfile prez:OdrlAgreementProfile
-        ],
         [
             a sh:NodeShape ;
             sh:targetClass atns:Entity ;
@@ -46,7 +41,7 @@ prez:AtnsEntityProfile
     a prof:Profile, prez:ObjectProfile, sh:NodeShape ;
     dcterms:identifier "atns-entity"^^xsd:token ;
     dcterms:title "ATNS Entity presentation profile"@en ;
-    dcterms:description "Presents an ATNS entity with embedded reference metadata, spatial feature details and, when present on the same resource, reviewed ODRL Agreement obligations and targets, while omitting source deletion flags."@en ;
+    dcterms:description "Presents an atns:Entity with its direct properties, embedded reference metadata and spatial feature details, while omitting the source deletion flag. For a schema:CreativeWork that is also an atns:Entity and odrl:Agreement, the profile reuses the shared ODRL Agreement property shape to include any available permissions, prohibitions, obligations, duties, actions, parties and targets."@en ;
     altr-ext:constrainsClass atns:Entity ;
     altr-ext:hasDefaultResourceFormat "text/anot+turtle" ;
     altr-ext:hasResourceFormat
@@ -69,25 +64,10 @@ prez:AtnsEntityProfile
                 ( dcterms:references schema:datePublished )
                 ( dcterms:references schema:name )
                 ( dcterms:references schema:url )
-                ( odrl:obligation rdf:type )
-                ( odrl:obligation dcterms:title )
-                ( odrl:obligation schema:name )
-                ( odrl:obligation schema:description )
-                ( odrl:obligation schema:citation )
-                ( odrl:obligation skos:editorialNote )
-                ( odrl:obligation odrl:action )
-                ( odrl:obligation odrl:action skos:prefLabel )
-                ( odrl:obligation odrl:assigner )
-                ( odrl:obligation odrl:assigner schema:name )
-                ( odrl:obligation odrl:assignee )
-                ( odrl:obligation odrl:assignee schema:name )
-                ( odrl:obligation odrl:target )
-                ( odrl:obligation odrl:target rdf:type )
-                ( odrl:obligation odrl:target schema:name )
-                ( odrl:obligation odrl:target schema:description )
             )
         ]
     ],
+    prez:OdrlAgreementEmbeddedPropertyShape,
     [
         sh:maxCount 0 ;
         sh:path atns:deleted ;
@@ -97,6 +77,7 @@ prez:AtnsEntityProfile
 prez:OdrlAgreementEmbeddedPropertyShape
     a sh:PropertyShape ;
     schema:name "Embedded ODRL Agreement structure"@en ;
+    schema:description "Reusable optional property paths for presenting an odrl:Agreement with its permissions, prohibitions, obligations, duties, actions, parties, targets and available target geometry. The shape is used by both prez:AtnsEntityProfile and prez:OdrlAgreementProfile so that the embedded ODRL structure is maintained in one place."@en ;
     sh:path [
         sh:union (
             shext:allPredicateValues
@@ -176,7 +157,7 @@ prez:OdrlAgreementProfile
     a prof:Profile, prez:ObjectProfile, sh:NodeShape ;
     dcterms:identifier "odrl-agreement"^^xsd:token ;
     dcterms:title "ODRL Agreement presentation profile"@en ;
-    dcterms:description "Presents an ODRL Agreement with its Permissions, Prohibitions, Obligations, Duties, actions, parties, targets and available target geometry. The same embedded structure is used when the Agreement is also an ATNS CreativeWork."@en ;
+    dcterms:description "Presents an odrl:Agreement by applying the shared ODRL Agreement property shape for any available permissions, prohibitions, obligations, duties, actions, parties, targets and target geometry. When a schema:CreativeWork is also an atns:Entity and odrl:Agreement, prez:AtnsEntityProfile applies the same shared property shape as part of the ATNS-specific presentation."@en ;
     altr-ext:constrainsClass odrl:Agreement ;
     altr-ext:hasDefaultResourceFormat "text/anot+turtle" ;
     altr-ext:hasResourceFormat
